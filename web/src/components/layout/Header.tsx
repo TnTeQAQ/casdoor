@@ -14,8 +14,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {CommandPaletteTrigger} from "@/components/common/CommandPalette";
-import {CloudHeaderButton, CloudMenuItem} from "@/components/common/CloudPromo";
-import {EditionMenu} from "@/components/common/EditionPreview";
 import {BreadcrumbBar} from "@/components/layout/BreadcrumbBar";
 import {OrganizationSelect} from "@/components/common/OrganizationSelect";
 import {ThemeToggle} from "@/components/common/ThemeToggle";
@@ -69,8 +67,7 @@ export function Header({onOpenPalette}: {onOpenPalette: () => void}) {
 
       <div className="ml-auto flex items-center gap-1.5">
         <CommandPaletteTrigger onOpen={onOpenPalette} />
-        <EditionMenu />
-        <CloudHeaderButton />
+        {/* edition and cloud promo hidden in this deployment */}
         {showOrganizationSelect && (
           <OrganizationSelect
             withAll
@@ -112,7 +109,6 @@ export function Header({onOpenPalette}: {onOpenPalette: () => void}) {
               <Settings />
               {i18next.t("account:My Account")}
             </DropdownMenuItem>
-            <CloudMenuItem />
             {impersonating ? (
               <DropdownMenuItem onSelect={exitImpersonation}>
                 <LogOut />

@@ -49,10 +49,6 @@ export function getNavGroups(account: Account | null | undefined): NavGroup[] {
       {key: "/", label: i18next.t("general:Dashboard")},
       {key: "/shortcuts", label: i18next.t("general:Shortcuts")},
       {key: "/apps", label: i18next.t("general:Apps")},
-      ...(Setting.isLocalAdminUser(account) && !Conf.isUpgradeHidden("Commercial")
-        ? [{key: "/editions", label: i18next.t("edition:Editions and features")}]
-        : []),
-      ...(account.pendingAccessReviews > 0 ? [{key: "/my-access-reviews", label: i18next.t("enterprise:My access reviews")}] : []),
       ...(account.organization?.deviceTrust?.mode ? [{key: "/device-enroll", label: i18next.t("device:My devices")}] : []),
     ],
   });
@@ -118,15 +114,11 @@ export function getNavGroups(account: Account | null | undefined): NavGroup[] {
     items: [
       {key: "/roles", label: i18next.t("general:Roles")},
       {key: "/permissions", label: i18next.t("general:Permissions")},
-      {key: "/access-reviews", label: i18next.t("edition:Access reviews")},
       {key: "/models", label: i18next.t("general:Models")},
       {key: "/adapters", label: i18next.t("general:Adapters")},
       {key: "/enforcers", label: i18next.t("general:Enforcers")},
-      {key: "/privileged-accounts", label: i18next.t("pam:Privileged accounts")},
-      {key: "/privileged-access", label: i18next.t("pam:Privileged access")},
     ].filter(
-      (item) =>
-        Setting.isLocalAdminUser(account) || !["/access-reviews", "/models", "/adapters", "/enforcers", "/privileged-accounts"].includes(item.key),
+      (item) => Setting.isLocalAdminUser(account) || !["/models", "/adapters", "/enforcers"].includes(item.key),
     ),
   });
 
@@ -141,7 +133,6 @@ export function getNavGroups(account: Account | null | undefined): NavGroup[] {
       {key: "/ssf-streams", label: i18next.t("general:SSF Streams")},
       {key: "/ssf-receivers", label: i18next.t("general:SSF Receivers")},
       {key: "/servers", label: i18next.t("general:MCP Servers")},
-      {key: "/mcp-approvals", label: i18next.t("server:Tool call approvals")},
       {key: "/agent-changes", label: i18next.t("server:Agent changes")},
       {key: "/server-store", label: i18next.t("general:MCP Store")},
       {key: "/entries", label: i18next.t("general:Entries")},
@@ -158,8 +149,6 @@ export function getNavGroups(account: Account | null | undefined): NavGroup[] {
     items: [
       {key: "/sessions", label: i18next.t("general:Sessions")},
       {key: "/records", label: i18next.t("general:Records")},
-      {key: "/signin-risks", label: i18next.t("enterprise:Sign-in risks")},
-      {key: "/compliance", label: i18next.t("general:Compliance")},
       {key: "/tokens", label: i18next.t("general:Tokens")},
       {key: "/verifications", label: i18next.t("general:Verifications")},
     ],
