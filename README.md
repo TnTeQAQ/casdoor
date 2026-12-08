@@ -5,6 +5,13 @@
 
   <h3>An open-source, self-hosted identity and access management platform</h3>
 
+  > [!NOTE]
+  > **This is a personal/internal-use fork** of [casdoor/casdoor](https://github.com/casdoor/casdoor),
+  > kept in sync with the upstream master. It only carries small deployment customizations:
+  > de-branded console (title/wordmark/footer), some console modules hidden, and Chinese boot messages.
+  > Configuration with real credentials (`conf/app.conf`) stays local and is never committed.
+  > Still 100% open source under the original Apache 2.0 license.
+
   <p>
     Casdoor is a single sign-on (SSO) and authentication server with a web console.<br>
     It speaks <strong>OAuth&nbsp;2.0</strong>, <strong>OIDC</strong>, <strong>SAML&nbsp;2.0</strong>, <strong>CAS</strong>, <strong>LDAP</strong>, <strong>SCIM&nbsp;2.0</strong>, <strong>WebAuthn</strong>, <strong>TOTP/MFA</strong> and <strong>MCP</strong>,<br>
