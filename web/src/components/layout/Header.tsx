@@ -17,9 +17,7 @@ import {CommandPaletteTrigger} from "@/components/common/CommandPalette";
 import {CloudHeaderButton, CloudMenuItem} from "@/components/common/CloudPromo";
 import {EditionMenu} from "@/components/common/EditionPreview";
 import {BreadcrumbBar} from "@/components/layout/BreadcrumbBar";
-import {LanguageSelect} from "@/components/common/LanguageSelect";
 import {OrganizationSelect} from "@/components/common/OrganizationSelect";
-import {OpenTour} from "@/components/common/ConsoleTour";
 import {ThemeToggle} from "@/components/common/ThemeToggle";
 import {useAccount} from "@/hooks/use-account";
 import {useLogout} from "@/hooks/use-logout";
@@ -84,9 +82,8 @@ export function Header({onOpenPalette}: {onOpenPalette: () => void}) {
             }}
           />
         )}
-        {isWidgetVisible(account, "language") && <LanguageSelect languages={account.organization?.languages} />}
+        {/* language select and tour hidden in this deployment */}
         {isWidgetVisible(account, "theme") && <ThemeToggle />}
-        {isWidgetVisible(account, "tour") && <OpenTour />}
 
         <DropdownMenu {...accountMenu.root}>
           <DropdownMenuTrigger asChild {...accountMenu.trigger}>

@@ -224,13 +224,12 @@ export function useApplicationHelmet(application: any) {
   }, [application]);
 }
 
-/** what the tab shows before an organization has been loaded */
-const DEFAULT_FAVICON = "https://cdn.casdoor.com/static/favicon.png";
+/** what the tab shows before an organization has been loaded; no branding */
+const DEFAULT_FAVICON = "";
 
 /**
  * The console's tab title and favicon, which follow the signed-in user's
- * organization. Signed out, the favicon falls back to Casdoor's own — the same
- * two <Helmet> blocks web/src/App.js renders.
+ * organization.
  */
 export function useAccountHelmet(account: any) {
   const organization = account?.organization;
@@ -242,6 +241,9 @@ export function useAccountHelmet(account: any) {
       document.title = title;
     }
 
+    if (!favicon) {
+      return;
+    }
     let link = document.querySelector<HTMLLinkElement>("link[rel='icon']");
     if (!link) {
       link = document.createElement("link");

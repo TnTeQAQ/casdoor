@@ -310,11 +310,12 @@ export function getThemedLogo(
     if (logoDark) {
       return logoDark;
     }
-    if (!logo || isDefaultCasdoorLogo(logo)) {
-      return getLogo(themes);
-    }
   }
-  return logo || getLogo(themes);
+  // no Casdoor wordmark fallback: with no logo of its own the deployment shows none
+  if (!logo || isDefaultCasdoorLogo(logo)) {
+    return "";
+  }
+  return logo;
 }
 
 
@@ -2274,9 +2275,7 @@ export function getUserCommonFields() {
 }
 
 export function getDefaultFooterContent() {
-  // the height is inline rather than an attribute: this HTML is injected into the
-  // page, where Tailwind's preflight would otherwise reset it to `height: auto`
-  return `Powered by <a target="_blank" href="https://casdoor.org" rel="noreferrer"><img style="display: inline-block; height: 20px; width: auto; padding-bottom: 3px" alt="Casdoor" src="${StaticBaseUrl}/img/casdoor-logo_1185x256.png"/></a>`;
+  return "";
 }
 
 export function getEmptyFooterContent() {

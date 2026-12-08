@@ -1,7 +1,6 @@
 import i18next from "i18next";
 import {
   Bot,
-  DollarSign,
   Home,
   LayoutGrid,
   Lock,
@@ -91,7 +90,7 @@ export function getNavGroups(account: Account | null | undefined): NavGroup[] {
       {key: "/organizations", label: i18next.t("general:Organizations")},
       {key: "/groups", label: i18next.t("general:Groups")},
       {key: "/users", label: i18next.t("general:Users")},
-      {key: "/invitations", label: i18next.t("general:Invitations")},
+      // invitations hidden in this deployment
     ],
   });
 
@@ -102,11 +101,9 @@ export function getNavGroups(account: Account | null | undefined): NavGroup[] {
     to: "/applications",
     items: [
       {key: "/applications", label: i18next.t("general:Applications")},
-      {key: "/providers", label: i18next.t("application:Providers")},
+      // marketplace, integrations and providers hidden in this deployment
       {key: "/flows", label: i18next.t("flow:Flows")},
       {key: "/devices", label: i18next.t("device:Devices")},
-      {key: "/marketplace", label: i18next.t("general:Marketplace")},
-      {key: "/integrations", label: i18next.t("general:Integrations")},
       {key: "/resources", label: i18next.t("general:Resources")},
       {key: "/certs", label: i18next.t("general:Certs")},
       {key: "/keys", label: i18next.t("general:Keys")},
@@ -168,24 +165,7 @@ export function getNavGroups(account: Account | null | undefined): NavGroup[] {
     ],
   });
 
-  groups.push({
-    key: "/business",
-    label: i18next.t("general:Business"),
-    icon: DollarSign,
-    to: "/products",
-    items: [
-      {key: "/product-store", label: i18next.t("general:Product Store")},
-      {key: "/products", label: i18next.t("general:Products")},
-      {key: "/coupons", label: i18next.t("general:Coupons")},
-      {key: "/cart", label: i18next.t("general:Cart")},
-      {key: "/orders", label: i18next.t("general:Orders")},
-      {key: "/payments", label: i18next.t("general:Payments")},
-      {key: "/plans", label: i18next.t("general:Plans")},
-      {key: "/pricings", label: i18next.t("general:Pricings")},
-      {key: "/subscriptions", label: i18next.t("general:Subscriptions")},
-      {key: "/transactions", label: i18next.t("general:Transactions")},
-    ],
-  });
+  // the paid e-commerce module (products, orders, pricings, ...) is hidden in this deployment
 
   const adminItems: NavItem[] = [];
   if (Setting.isAdminUser(account)) {

@@ -353,7 +353,7 @@ export function AuthLayout({
                 className,
               )}
             >
-              {hideLogo ? null : (
+              {hideLogo || !logo ? null : (
                 <div className="login-logo-box mb-6 flex justify-center">
                   {application?.homepageUrl ? (
                     <a href={application.homepageUrl} target="_blank" rel="noreferrer" className="flex w-full max-w-[185px] justify-center">
