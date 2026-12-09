@@ -1,0 +1,45 @@
+name: Deploy Casdoor
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  deploy:
+    runs-on: docker
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set image tag
+        id: tag
+        run: echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Build image (host daemon via docker.sock)
+        run: |
+          docker build --build-arg HTTP_PROXY=http://192.168.2.106:7897 --build-arg HTTPS_PROXY=http://192.168.2.106:7897 \
+            -t casdoor:${{ steps.tag.outputs.sha }} -t casdoor:latest .
+
+      - name: Deploy (nested container with host mounts)
+        run: |
+          docker run --rm -v /opt/casdoor:/opt/casdoor -v /var/run/docker.sock:/var/run/docker.sock \
+            -e CASDOOR_TAG=${{ steps.tag.outputs.sha }} runner-job:latest \
+            sh -c "cd /opt/casdoor/deploy && docker compose up -d"
+
+      - name: Health check (rollback on failure)
+        run: |
+          ok=0
+          for i in $(seq 1 18); do
+            sleep 10
+            # curl inside the casdoor container: no proxy env, no false 502
+            if docker exec casdoor-casdoor-1 curl -fsS http://127.0.0.1:8000/api/health > /dev/null 2>&1; then ok=1; break; fi
+          done
+          if [ "$ok" = "1" ]; then
+            echo "healthy"
+          else
+            echo "health check failed, rolling back to :latest"
+            docker run --rm -v /opt/casdoor:/opt/casdoor -v /var/run/docker.sock:/var/run/docker.sock \
+              -e CASDOOR_TAG=latest runner-job:latest \
+              sh -c "cd /opt/casdoor/deploy && docker compose up -d"
+            exit 1
+          fi
