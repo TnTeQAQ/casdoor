@@ -1,6 +1,5 @@
 import i18next from "i18next";
 import {
-  Bot,
   Home,
   LayoutGrid,
   Lock,
@@ -122,24 +121,7 @@ export function getNavGroups(account: Account | null | undefined): NavGroup[] {
     ),
   });
 
-  groups.push({
-    key: "/gateway",
-    label: i18next.t("general:LLM AI"),
-    icon: Bot,
-    to: "/sites",
-    items: [
-      {key: "/agents", label: i18next.t("general:Agents")},
-      {key: "/agent-connections", label: i18next.t("general:AI Connections")},
-      {key: "/ssf-streams", label: i18next.t("general:SSF Streams")},
-      {key: "/ssf-receivers", label: i18next.t("general:SSF Receivers")},
-      {key: "/servers", label: i18next.t("general:MCP Servers")},
-      {key: "/agent-changes", label: i18next.t("server:Agent changes")},
-      {key: "/server-store", label: i18next.t("general:MCP Store")},
-      {key: "/entries", label: i18next.t("general:Entries")},
-      {key: "/sites", label: i18next.t("general:Sites")},
-      {key: "/rules", label: i18next.t("general:Rules")},
-    ],
-  });
+  // the LLM AI / gateway module is hidden in this deployment
 
   groups.push({
     key: "/logs",
