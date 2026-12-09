@@ -17,7 +17,8 @@ jobs:
 
       - name: Build image (host daemon via docker.sock)
         run: |
-          docker build --build-arg HTTP_PROXY=http://192.168.2.106:7897 --build-arg HTTPS_PROXY=http://192.168.2.106:7897 \
+          docker build --target standard \
+            --build-arg HTTP_PROXY=http://192.168.2.106:7897 --build-arg HTTPS_PROXY=http://192.168.2.106:7897 \
             -t casdoor:${{ steps.tag.outputs.sha }} -t casdoor:latest .
 
       - name: Deploy (nested container with host mounts)
